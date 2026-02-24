@@ -5,8 +5,8 @@
     <classes>
       <class name="myTestCases.myTestCases">
         <methods>
+          <include name="Iframe"/>
           <include name="mySetup"/>
-          <include name="switchWindow"/>
         </methods>
       </class> <!-- myTestCases.myTestCases -->
     </classes>

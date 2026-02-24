@@ -1,17 +1,24 @@
 package myTestCases;
 
+import java.io.File;
+import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.Select;
 import org.testng.Assert;
 import org.testng.annotations.BeforeTest;
@@ -125,53 +132,130 @@ public class myTestCases {
 		List<String> allTabs = new ArrayList<>(handels);
 
 		driver.switchTo().window(allTabs.get(1));
-		
+
 		Thread.sleep(2000);
-		
+
 		System.out.println(driver.getTitle());
 		driver.switchTo().window(allTabs.get(0));
 
-
-
 	}
-	
+
 	@Test(enabled = false)
-	
+
 	public void AlertAndConfirm() throws InterruptedException {
-		
-		JavascriptExecutor js = (JavascriptExecutor)driver; 
-		
+
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+
 		js.executeScript("window.scrollTo(0,500)");
-		
-		String myname = "ahmad"; 
+
+		String myname = "ahmad";
 		driver.findElement(By.id("name")).sendKeys(myname);
-		
+
 		driver.findElement(By.id("confirmbtn")).click();
 		Thread.sleep(2000);
-		
-		; 
-		
+
+		;
+
 		System.out.println(driver.switchTo().alert().getText().contains(myname));
-		boolean ActualValue = driver.switchTo().alert().getText().contains(myname); 
+		boolean ActualValue = driver.switchTo().alert().getText().contains(myname);
 		Assert.assertEquals(ActualValue, true);
 
 		driver.switchTo().alert().dismiss();
 	}
-	
-	@Test
-	public void TheTable() {
-		
-	WebElement TheTable = 	driver.findElement(By.id("product"));
-	
-	List<WebElement> AllData = TheTable.findElements(By.tagName("td")); 
-	
-	System.out.println();
-	driver.findElement(By.id("name")).sendKeys(AllData.get(0).getText());
 
+	@Test(enabled = false)
+	public void TheTable() {
+
+		WebElement TheTable = driver.findElement(By.id("product"));
+
+		List<WebElement> AllData = TheTable.findElements(By.tagName("td"));
+
+		System.out.println();
+		driver.findElement(By.id("name")).sendKeys(AllData.get(0).getText());
 
 //	for(int i = 0 ; i <AllData.size();i++) {
 //		System.out.println(AllData.get(i).getText());
 //	}
+	}
+
+	@Test(enabled = false)
+	public void HideAndShow() {
+		WebElement hideButton = driver.findElement(By.id("hide-textbox"));
+		WebElement Showbutton = driver.findElement(By.id("show-textbox"));
+		WebElement TextBox = driver.findElement(By.id("displayed-text"));
+		Showbutton.click();
+
+		boolean ActualResult = TextBox.isDisplayed();
+		boolean ExpectedResult = true;
+
+		Assert.assertEquals(ActualResult, ExpectedResult);
+	}
+
+	@Test(enabled = false)
+	public void EnableAndDisable() {
+
+		WebElement DisbaleButton = driver.findElement(By.id("disabled-button"));
+		DisbaleButton.click();
+
+		WebElement TextBox = driver.findElement(By.id("enabled-example-input"));
+
+		boolean ActualResult = TextBox.isEnabled();
+		boolean ExpectedResult = false;
+
+		Assert.assertEquals(ActualResult, ExpectedResult);
+
+	}
+
+	@Test(enabled = false)
+	public void MouseHover() throws InterruptedException {
+
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+
+		js.executeScript("window.scrollTo(0,1700)");
+		Thread.sleep(3000);
+
+		WebElement TheHoverItem = driver.findElement(By.id("mousehover"));
+
+		Actions action = new Actions(driver);
+
+		action.moveToElement(TheHoverItem).build().perform();
+
+		driver.findElement(By.linkText("Reload")).click();
+	}
+
+	@Test(enabled = false)
+
+	public void Calender() throws IOException, InterruptedException {
+
+		Date mydate = new Date();
+
+		String finleNameee = mydate.toString().replace(":", "-");
+		System.out.println();
+
+		driver.findElement(By.linkText("Booking Calendar")).click();
+
+		Set<String> handels = driver.getWindowHandles();
+
+		List<String> allTabs = new ArrayList<>(handels);
+
+		driver.switchTo().window(allTabs.get(1));
+
+		Thread.sleep(7000);
+
+		TakesScreenshot ts = (TakesScreenshot) driver;
+
+		File file = ts.getScreenshotAs(OutputType.FILE);
+
+		FileUtils.copyFile(file, new File("./screenshot/" + finleNameee + ".jpg"));
+	}
+	
+	@Test
+	public void Iframe() {
+		
+	
+		driver.switchTo().frame("iframe-name"); 
+		
+		driver.findElement(By.cssSelector(".ct-mobile-meta-item.btn-nav-mobile.open-menu")).click();
 	}
 
 }
